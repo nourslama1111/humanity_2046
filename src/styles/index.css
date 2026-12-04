@@ -1,0 +1,93 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-display: 'Space Grotesk Variable', 'Inter Variable', ui-sans-serif, sans-serif;
+
+  --color-void: #02040c;
+  --color-navy: #071027;
+  --color-electric: #3b82f6;
+  --color-cyan-glow: #22d3ee;
+  --color-violet-glow: #a78bfa;
+
+  --animate-fade-up: fade-up 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  --animate-fade-in: fade-in 0.5s ease both;
+
+  @keyframes fade-up {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  @keyframes fade-in {
+    from { opacity: 0; }
+    to { opacity: 1; }
+  }
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+  }
+
+  body {
+    background: var(--color-void);
+    color: white;
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    user-select: none;
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .glass {
+    background: linear-gradient(145deg, rgb(15 30 66 / 0.72), rgb(5 10 28 / 0.66));
+    border: 1px solid rgb(148 197 255 / 0.18);
+    box-shadow:
+      0 24px 70px rgb(0 0 0 / 0.5),
+      inset 0 1px 0 rgb(255 255 255 / 0.07);
+    backdrop-filter: blur(18px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Museum guide */
+@layer components {
+  .guide-panel {
+    border-color: rgb(34 211 238 / 0.35);
+  }
+
+  .guide-spin {
+    transform-origin: center;
+    animation: guide-spin 14s linear infinite;
+  }
+
+  .guide-flicker {
+    animation: guide-flicker 5s steps(1) infinite;
+  }
+}
+
+@keyframes guide-spin {
+  to { transform: rotate(360deg); }
+}
+
+@keyframes guide-flicker {
+  0% { opacity: 1; }
+  92% { opacity: 0.35; }
+  94% { opacity: 1; }
+}
